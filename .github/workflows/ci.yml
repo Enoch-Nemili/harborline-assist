@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (pulls Aegis, Dispute Agent, LLM Gateway and EvalForge from GitHub)
+        run: pip install -e ".[dev]"
+      - name: Lint and types
+        run: ruff check . && ruff format --check . && mypy harborline
+      - name: Tests (scripted models; the gateway test runs the real gateway in-process)
+        run: coverage run -m pytest -q && coverage report --fail-under=90
+      - name: EvalForge release gate on the committed runs
+        run: |
+          if [ -f results/release.json ] && [ -f results/platform.json ]; then
+            harborline gate results/release.json results/platform.json
+          else
+            echo "No release baseline yet; skipping the gate."
+          fi
