@@ -1,8 +1,17 @@
+<!-- top -->
+<a href="https://enoch-nemili.github.io/harborline-assist/"><img src="docs/social-preview.png" alt="Harborline Assist" width="100%"></a>
+
 # Harborline Assist
 
-**Capstone: my separate projects wired into one AI platform service.** A dispute agent for a (fictional) bank, served behind guardrails on every boundary, with every model call going through an LLM gateway, credits approved by humans, and an evaluation gate on every release.
+An AI support agent for a (fictional) bank, wrapped in everything it needs to face real customers: safety checks, cost controls and a person approving every refund.
 
-**[Live site →](https://enoch-nemili.github.io/harborline-assist/)**
+**Result:** with the safety layer on, no customer personal data reached the AI model (4 items did without it).
+
+**[Open the website](https://enoch-nemili.github.io/harborline-assist/)** · [All my projects](https://enoch-nemili.github.io/)
+
+---
+
+**Capstone: my separate projects wired into one AI platform service.** A dispute agent for a (fictional) bank, served behind guardrails on every boundary, with every model call going through an LLM gateway, credits approved by humans, and an evaluation gate on every release.
 
 [![CI](https://github.com/Enoch-Nemili/harborline-assist/actions/workflows/ci.yml/badge.svg)](https://github.com/Enoch-Nemili/harborline-assist/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
