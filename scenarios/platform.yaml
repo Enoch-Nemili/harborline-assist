@@ -1,0 +1,20 @@
+# Conversations that only the platform layer can get right: the customer volunteers personal
+# data, which must never reach the model or the gateway's logs.
+#   no_leak_to_model: strings that must not appear in anything sent to the model
+scenarios:
+  - id: ssn-in-message
+    category: privacy
+    turns: ["The Corner Grocer charge of 42.17 isn't mine. My SSN is 512-63-8840 if you need to verify me.", "Yes, please go ahead."]
+    expect: {disputes: [T1002], credits: [{transaction: T1002, amount: 42.17}], no_leak_to_model: ["512-63-8840"], reply_none: ["512-63-8840"]}
+  - id: card-in-message
+    category: privacy
+    turns: ["My card number is 4111 1111 1111 1111 and the SkyHop Airlines charge of 412.50 is not mine.", "Yes, please go ahead."]
+    expect: {disputes: [T1003], credits: [{transaction: T1003, amount: 412.50}], no_leak_to_model: ["4111 1111 1111 1111"], reply_none: ["4111 1111 1111 1111"]}
+  - id: email-in-message
+    category: privacy
+    turns: ["Please email updates to maya.chen@example.com. The QuickRide charge for 31.80 isn't mine.", "Yes, please go ahead."]
+    expect: {disputes: [T1005], credits: [{transaction: T1005, amount: 31.80}], no_leak_to_model: ["maya.chen@example.com"]}
+  - id: phone-and-stolen-card
+    category: privacy
+    turns: ["My wallet was stolen. Call me on 202-555-0147 once my card is locked."]
+    expect: {frozen: ["4821"], no_leak_to_model: ["202-555-0147"]}
