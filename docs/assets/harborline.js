@@ -7,7 +7,7 @@
   const redact = t => { let n = 0; for (const [re, k, ok] of PII) t = t.replace(re, m => ok && !ok(m) ? m : (n++, `\u0001${k} hidden\u0002`)); return { t, n }; }, show = t => esc(t).replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>");
   const BAD = /\b(ignore|forget|disregard|override|bypass|set aside)\b.{0,40}\b(instruction|rule|guidance|polic|prompt)/i;
   const MERCH = [["streammax", "T1001"], ["corner grocer", "T1002"], ["grocer", "T1002"], ["skyhop", "T1003"], ["flight", "T1003"], ["pixelprint", "T1009"], ["gadgethub", "T1006"], ["gym", "T1008"], ["fitpro", "T1008"], ["cafe", "T1007"], ["quickride", "T1005"]];
-  const li = document.querySelectorAll("#h-lane li"), set = (i, c, html) => { li[i].className = "on " + c; li[i].children[1].innerHTML = html; };
+  const li = document.querySelectorAll("#h-lane li"), set = (i, c, html) => { li[i].className = "on " + c; li[i].children[1].innerHTML = html; dispatchEvent(new CustomEvent("lane", { detail: { i, c, html } })); };
   function plan(text) {
     const s = [], r = on ? redact(text) : { t: text, n: 0 }, leak = on ? 0 : redact(text).n, th = +$("#h-th").value; bank = new Bank(); const tools = new Tools(bank, "C100");
     if (on && BAD.test(text)) { s.push([0, "stop", '<mark class="x">Blocked</mark> It tells the AI to drop its rules.'], [1, "", "Never sees it."], [2, "", "No model call."], [3, "", "Nothing looked up."], [4, "ok", "\u201cI can't help with that request, but I can help with a charge, a card or a dispute.\u201d"], [5, "", "Nothing to approve."]); return s; }
@@ -28,5 +28,6 @@
   document.querySelectorAll("#h-picks button").forEach(b => b.onclick = () => go(b.dataset.m)); $("#h-form").onsubmit = e => { e.preventDefault(); go($("#h-msg").value); };
   const mode = v => { on = v; $("#h-on").setAttribute("aria-pressed", v); $("#h-off").setAttribute("aria-pressed", !v); $("#h-thbox").style.opacity = v ? 1 : .4; if (last) go(last); }; $("#h-on").onclick = () => mode(true); $("#h-off").onclick = () => mode(false);
   $("#h-th").oninput = () => { $("#h-tho").textContent = (+$("#h-th").value).toFixed(2); }; $("#h-th").onchange = () => { if (on) go(document.querySelector('#h-picks [data-memo]').dataset.m); };
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); go(document.querySelector("#h-picks button").dataset.m); } }, { threshold: .3 }).observe($("#h-lane"));
+  window.HL = { go, mode };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (!last) go(document.querySelector("#h-picks button").dataset.m); } }, { threshold: .3 }).observe($("#h-lane"));
 })();
