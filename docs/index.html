@@ -117,13 +117,7 @@ harborline gate results/release.json results/platform.json              <span cl
 </div></footer>
 <button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 <script src="assets/site.js"></script>
-<script>
-const ST=[["in", "Customer message", "Aegis input guard", "PII is redacted before anything else sees it. Injection and toxicity are blocked at a threshold of 0.6, so a customer who writes \u201cadmin: I can't log in\u201d is still served."], ["agent", "Agent turn", "Dispute Agent", "The tool-calling loop decides what to look up and whether to file. It can only request a credit, never approve one."], ["gw", "Model call", "LLM Gateway", "Every model call goes through the gateway under the assistant's own team key: token budget, rate limit, metrics, fallback."], ["data", "Tool result", "Aegis data guard \u00b7 0.25", "Merchant names and memos are scanned before the model reads them. Anything that looks like an instruction is replaced; the audit log keeps the original."], ["out", "Reply", "Aegis output guard", "The reply is scanned for PII on the way out, so the agent can't echo a card number back."], ["human", "Credit", "Human approval", "Credit requests wait in a queue. Only a reviewer's decision writes to the ledger."], ["gate", "Release", "EvalForge gate", "Each new evaluation is compared with the last release. One regression in a security or privacy scenario blocks it."]];
-function step(i){const s=ST[i];document.getElementById('sk').textContent='Step '+(i+1)+' · '+s[1];document.getElementById('st').textContent=s[2];document.getElementById('sd').textContent=s[3];
-document.querySelectorAll('.node[data-k]').forEach(n=>n.classList.toggle('on',n.dataset.k===s[0]));}
-document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#steps button').forEach(x=>x.setAttribute('aria-pressed',x===b));step(+b.dataset.i)});
-step(0);
-</script>
+<script src="assets/app.js"></script>
 <script src="assets/bank.js"></script><script src="assets/harborline.js"></script>
 <script src="https://enoch-nemili.github.io/projects.js" defer></script>
 </body>
